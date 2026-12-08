@@ -1,4 +1,4 @@
-import { ColliderLayer, EasingFunction, engine, Entity, GltfContainer, MeshCollider, Physics, Transform, TransformType, TriggerArea, triggerAreaEventsSystem, Tween } from "@dcl/sdk/ecs"
+import { ColliderLayer, EasingFunction, engine, Entity, GltfContainer, MeshCollider, Transform, TransformType, TriggerArea, triggerAreaEventsSystem, Tween } from "@dcl/sdk/ecs"
 import { Quaternion, Vector3 } from "@dcl/sdk/math"
 import { isMobile } from "@dcl/sdk/platform"
 import * as utils from '@dcl-sdk/utils'
@@ -11,6 +11,7 @@ import { PlayerStatsEnum } from "src/shared/metrics/playerStats"
 
 import { ClientMessaging } from "src/client/clientMessaging"
 import { Pickup } from "src/client/gameComponents/pickups/pickup"
+import { PlayerPush } from "src/client/playerPush"
 import { sfx, SoundManager } from "src/client/soundManager"
 import { showFuelToast } from "src/client/ui/themes/skyChaser/pickupToasts"
 
@@ -132,7 +133,7 @@ export class PickupFuel extends Pickup {
 			if (distanceSquared < EXPLOSION_RADIUS_SQUARED) {
 				let ratio = distanceSquared / EXPLOSION_RADIUS_SQUARED
 				ratio = Math.min(1, Math.max(0, ratio))
-				Physics.applyImpulseToPlayer(Vector3.subtract(playerPosition, position), (1 - ratio) * 200)
+				PlayerPush.impulse(Vector3.subtract(playerPosition, position), (1 - ratio) * 200)
 
 				if (projectileOwner === "") {
 					ClientMessaging.RequestStatsUpdate(PlayerStatsEnum.KNOCKBACKS_FROM_OWN_EXPLOSIONS)

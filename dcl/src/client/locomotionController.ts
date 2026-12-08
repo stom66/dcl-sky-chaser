@@ -1,7 +1,8 @@
-import { AvatarLocomotionSettings, engine, PBAvatarLocomotionSettings, Physics, Transform } from "@dcl/sdk/ecs";
+import { AvatarLocomotionSettings, engine, PBAvatarLocomotionSettings, Transform } from "@dcl/sdk/ecs";
 import { Quaternion, Vector3 } from "@dcl/sdk/math";
 import { GameSettings } from "src/shared/settings";
 import { ClientEvents, eventBus } from "src/shared/utils/eventBus";
+import { PlayerPush } from "src/client/playerPush";
 
 export namespace LocomotionController {
 
@@ -37,13 +38,13 @@ export namespace LocomotionController {
 		applyLocomotionSettings(newSettings)
 	}
 
-	export function applyBoostForwardUp(boost: number, tiltUp: number = -45) {
+	export function applyBoostForwardUp(rate: number, dt: number, tiltUp: number = -45) {
 		const t    = Transform.getOrNull(engine.PlayerEntity)
 		if (!t) return
-		
+
 		const tilt = Vector3.rotate(Vector3.Forward(), Quaternion.fromEulerDegrees(tiltUp, 0, 0))
 		const dir  = Vector3.rotate(tilt, t.rotation)
-		
-		Physics.applyImpulseToPlayer(dir, boost)
+
+		PlayerPush.thrust(dir, rate, dt)
 	}
 }

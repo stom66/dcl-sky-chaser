@@ -1,7 +1,7 @@
 import { AvatarLocomotionSettings, engine, InputAction, inputSystem, Physics } from "@dcl/sdk/ecs"
 import { ComponentStore } from "src/shared/components/componentStore"
 import { GameSettings } from "src/shared/settings"
-import { LocomotionController } from "./locomotionController"
+import { LocomotionController } from "src/client/locomotionController"
 import { ClientEvents, eventBus } from "src/shared/utils/eventBus"
 
 export namespace ComboManager {

@@ -1,8 +1,8 @@
 import { engine, Entity, MainCamera, PBVirtualCamera, Transform, VirtualCamera } from "@dcl/sdk/ecs"
 import { Quaternion, Vector3 } from "@dcl/sdk/math"
 
-import { CONFIG } from "./config"
-import { SM_PlayerRoster } from "./playerRoster"
+import { CONFIG } from "src/client/spectate-mode/config"
+import { SM_PlayerRoster } from "src/client/spectate-mode/playerRoster"
 
 
 export namespace SM_Camera {

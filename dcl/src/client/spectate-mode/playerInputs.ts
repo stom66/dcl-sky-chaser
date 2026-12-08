@@ -1,7 +1,7 @@
 import { engine, InputAction, inputSystem, PointerEventType } from "@dcl/sdk/ecs"
 
-import { SM_Camera } from "./camera"
-import { SM_PlayerRoster } from "./playerRoster"
+import { SM_Camera } from "src/client/spectate-mode/camera"
+import { SM_PlayerRoster } from "src/client/spectate-mode/playerRoster"
 import { isMobile } from "@dcl/sdk/platform"
 
 

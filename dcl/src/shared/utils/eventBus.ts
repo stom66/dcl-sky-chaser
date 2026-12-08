@@ -1,4 +1,4 @@
-import { IS_DEV } from "../settings"
+import { IS_DEV } from "src/shared/settings"
 
 export { ClientEvents } from "src/client/clientEvents"
 export { ServerEvents } from "src/server/serverEvents"

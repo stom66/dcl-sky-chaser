@@ -1,7 +1,7 @@
 import { Vector3 } from "@dcl/sdk/math"
 import { isServer } from "@dcl/sdk/network"
 import { EnvVar } from "@dcl/sdk/server"
-import { GameSettings } from "../settings"
+import { GameSettings } from "src/shared/settings"
 
 
 export namespace DiscordWebhooks {

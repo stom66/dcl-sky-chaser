@@ -3,7 +3,7 @@ import { Color4, Quaternion, Vector3 } from "@dcl/sdk/math";
 import { UiEntity } from "@dcl/sdk/react-ecs";
 import { LeaderboardEntry } from "src/shared/classes/leaderboard";
 import { C_Leaderboards, ComponentStore } from "src/shared/components/componentStore";
-import { sfx, SoundManager } from "./soundManager";
+import { sfx, SoundManager } from "src/client/soundManager";
 
 export namespace UILeaderboard {
 	const entities: Entity[] = []

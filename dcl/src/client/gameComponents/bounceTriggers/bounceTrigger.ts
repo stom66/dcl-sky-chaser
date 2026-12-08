@@ -1,5 +1,7 @@
-import { engine, Entity, MeshCollider, MeshRenderer, Physics, RaycastQueryType, raycastSystem, Transform, TriggerArea, triggerAreaEventsSystem } from "@dcl/sdk/ecs"
+import { engine, Entity, MeshCollider, MeshRenderer, RaycastQueryType, raycastSystem, Transform, TriggerArea, triggerAreaEventsSystem } from "@dcl/sdk/ecs"
 import { Quaternion, Vector3 } from "@dcl/sdk/math"
+
+import { PlayerPush } from "src/client/playerPush"
 
 
 export type BounceTriggerConfig = {
@@ -144,9 +146,9 @@ export class BounceTrigger {
 	private DoBounce(position: Vector3, normal: Vector3) {
 		console.log("BounceTrigger: Bounce")
 		if (this.config.impulseDirection) {
-			Physics.applyImpulseToPlayer(this.config.impulseDirection, this.config.impulseStrength)
+			PlayerPush.impulse(this.config.impulseDirection, this.config.impulseStrength)
 		} else {
-			Physics.applyImpulseToPlayer(normal, this.config.impulseStrength)
+			PlayerPush.impulse(normal, this.config.impulseStrength)
 		}
 
 		this.OnBounce(position, normal)

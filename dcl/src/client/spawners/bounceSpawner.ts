@@ -1,7 +1,7 @@
 import { Quaternion, Vector3 } from "@dcl/sdk/math"
-import { BounceTriggerUmbrella } from "../gameComponents/bounceTriggers/bounceTrigger.umbrella"
-import { BounceTriggerTrampoline } from "../gameComponents/bounceTriggers/bounceTrigger.trampoline"
-import { BounceTriggerAwning } from "../gameComponents/bounceTriggers/bounceTrigger.awning"
+import { BounceTriggerUmbrella } from "src/client/gameComponents/bounceTriggers/bounceTrigger.umbrella"
+import { BounceTriggerTrampoline } from "src/client/gameComponents/bounceTriggers/bounceTrigger.trampoline"
+import { BounceTriggerAwning } from "src/client/gameComponents/bounceTriggers/bounceTrigger.awning"
 import { engine } from "@dcl/sdk/ecs"
 
 export namespace BounceSpawner {

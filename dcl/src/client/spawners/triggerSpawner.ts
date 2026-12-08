@@ -1,5 +1,5 @@
 import { Vector3 } from "@dcl/sdk/math"
-import { DeathTrigger } from "../gameComponents/deathTrigger"
+import { DeathTrigger } from "src/client/gameComponents/deathTrigger"
 
 export namespace TriggerSpawner {
 

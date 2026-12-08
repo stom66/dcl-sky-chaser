@@ -5,7 +5,7 @@ import { sfx, SoundManager } from "src/client/soundManager"
 import { ComponentStore } from "src/shared/components/componentStore"
 import { ClientEvents, eventBus } from "src/shared/utils/eventBus"
 import * as utils from '@dcl-sdk/utils'
-import { ParticleSpawner } from "../particleSpawner"
+import { ParticleSpawner } from "src/client/particleSpawner"
 
 
 export namespace BirdSpawner {

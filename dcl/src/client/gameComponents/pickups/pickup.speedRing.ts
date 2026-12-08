@@ -1,4 +1,4 @@
-import { EasingFunction, engine, Entity, GltfContainer, Physics, Transform, TriggerArea, triggerAreaEventsSystem, Tween } from "@dcl/sdk/ecs"
+import { EasingFunction, engine, Entity, GltfContainer, Transform, TriggerArea, triggerAreaEventsSystem, Tween } from "@dcl/sdk/ecs"
 import { Quaternion, Vector3 } from "@dcl/sdk/math"
 import * as utils from '@dcl-sdk/utils'
 import { isMobile } from "@dcl/sdk/platform"
@@ -7,6 +7,7 @@ import { ComponentStore } from "src/shared/components/componentStore"
 import { ClientEvents, eventBus } from "src/shared/utils/eventBus"
 
 import { Pickup } from "src/client/gameComponents/pickups/pickup"
+import { PlayerPush } from "src/client/playerPush"
 import { sfx, SoundManager } from "src/client/soundManager"
 import { showComboToast } from "src/client/ui/themes/skyChaser/pickupToasts"
 
@@ -64,7 +65,7 @@ export class PickupSpeedRing extends Pickup {
 		const tiltUp        = Vector3.rotate(Vector3.Forward(), Quaternion.fromEulerDegrees(-45, 0, 0))
 		const playerForward = Vector3.rotate(tiltUp, playerTransform.rotation)
 
-		Physics.applyImpulseToPlayer(playerForward, 64)
+		PlayerPush.gliderImpulse(playerForward, 64)
 		SoundManager.playSound(sfx.swish)
 
 		const yRot        = Quaternion.toEulerAngles(playerTransform.rotation).y

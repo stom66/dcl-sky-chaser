@@ -7,9 +7,9 @@ import { GameSettings } from "src/shared/settings"
 import { ClientEvents, eventBus } from "src/shared/utils/eventBus"
 import { userProfileCache } from "src/shared/utils/userProfileCache"
 
-import { ClientMessaging } from "./clientMessaging"
-import { Projectile } from "./gameComponents/projectile"
-import { sfx, SoundManager } from "./soundManager"
+import { ClientMessaging } from "src/client/clientMessaging"
+import { Projectile } from "src/client/gameComponents/projectile"
+import { sfx, SoundManager } from "src/client/soundManager"
 
 export namespace ProjectileManager {
 	const ProjectilePool     : Projectile[] = []

@@ -11,31 +11,32 @@ import { DiscordWebhooks } from 'src/shared/utils/discord-webhooks'
 
 import { ClientHandler } from 'src/client/clientHandler'
 import { ClientStore } from 'src/client/clientStore'
-import { GameStateManager } from './gameStateManager'
+import { GameStateManager } from 'src/client/gameStateManager'
 
 import { SetupUI } from 'src/client/ui'
-import { SoundManager } from './soundManager'
+import { SoundManager } from 'src/client/soundManager'
 
-import { Light } from './light'
-import { UILeaderboard } from './ui-leaderboard'
-import { FireworkLauncher } from './fireworkLauncher'
-import { SpectateMode } from './spectate-mode'
-import { NoticeBoard } from './noticeBoard'
+import { Light } from 'src/client/light'
+import { UILeaderboard } from 'src/client/ui-leaderboard'
+import { FireworkLauncher } from 'src/client/fireworkLauncher'
+import { SpectateMode } from 'src/client/spectate-mode'
+import { NoticeBoard } from 'src/client/noticeBoard'
 
-import { BirdSpawner } from './spawners/birdSpawner'
-import { BounceSpawner } from './spawners/bounceSpawner'
-import { ParticleSpawner } from './particleSpawner'
-import { ProjectileManager } from './projectileManager'
-import { SpawnManager } from './spawners/pickupSpawner'
-import { TriggerSpawner } from './spawners/triggerSpawner'
+import { BirdSpawner } from 'src/client/spawners/birdSpawner'
+import { BounceSpawner } from 'src/client/spawners/bounceSpawner'
+import { ParticleSpawner } from 'src/client/particleSpawner'
+import { ProjectileManager } from 'src/client/projectileManager'
+import { SpawnManager } from 'src/client/spawners/pickupSpawner'
+import { TriggerSpawner } from 'src/client/spawners/triggerSpawner'
 
 
-import { BeaconManager } from './beaconManager'
-import { BoosterInput } from './boosterInput'
-import { ComboManager } from './comboManager'
-import { LocomotionController } from './locomotionController'
+import { BeaconManager } from 'src/client/beaconManager'
+import { BoosterInput } from 'src/client/boosterInput'
+import { ComboManager } from 'src/client/comboManager'
+import { LocomotionController } from 'src/client/locomotionController'
+import { PlayerPush } from 'src/client/playerPush'
 import { isMobile } from '@dcl/sdk/platform'
-import { TouchscreenControls } from './touchscreenControls'
+import { TouchscreenControls } from 'src/client/touchscreenControls'
 
 var loadingNow = ""
 export function getLoadingNow() {
@@ -115,6 +116,7 @@ export function initClient() {
 
 
 		LocomotionController.init()
+		PlayerPush.init()
 		ComboManager.init()
 		SoundManager.init()
 		BoosterInput.init()

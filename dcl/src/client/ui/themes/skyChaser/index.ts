@@ -1,11 +1,11 @@
-import { layers } from './layers'
-import { theme } from './theme'
+import { layers } from 'src/client/ui/themes/skyChaser/layers'
+import { theme } from 'src/client/ui/themes/skyChaser/theme'
 
-export { theme } from './theme'
-export { layers } from './layers'
-export { enableHints, disableHints, initHints } from './hints'
-export { initPickupToasts, showComboToast, showFuelToast, showPickupToast, showScoreToast, showStrikeToast } from './pickupToasts'
-export type { PickupToastKind } from './pickupToasts'
+export { theme } from 'src/client/ui/themes/skyChaser/theme'
+export { layers } from 'src/client/ui/themes/skyChaser/layers'
+export { enableHints, disableHints, initHints } from 'src/client/ui/themes/skyChaser/hints'
+export { initPickupToasts, showComboToast, showFuelToast, showPickupToast, showScoreToast, showStrikeToast } from 'src/client/ui/themes/skyChaser/pickupToasts'
+export type { PickupToastKind } from 'src/client/ui/themes/skyChaser/pickupToasts'
 
 
 /**

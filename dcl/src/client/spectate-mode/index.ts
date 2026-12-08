@@ -3,9 +3,9 @@ import { engine, InputAction, InputModifier, pointerEventsSystem } from "@dcl/sd
 import { ComponentStore } from "src/shared/components/componentStore"
 import { ClientEvents, eventBus } from "src/shared/utils/eventBus"
 
-import { SM_Camera } from "./camera"
-import { CONFIG } from "./config"
-import { SM_PlayerInputs } from "./playerInputs"
+import { SM_Camera } from "src/client/spectate-mode/camera"
+import { CONFIG } from "src/client/spectate-mode/config"
+import { SM_PlayerInputs } from "src/client/spectate-mode/playerInputs"
 
 
 export namespace SpectateMode {

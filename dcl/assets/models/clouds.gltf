@@ -1,18 +1,26 @@
 {
 	"asset":{
-		"generator":"Khronos glTF Blender I/O v4.5.51",
+		"generator":"Khronos glTF Blender I/O v5.2.41",
 		"version":"2.0"
 	},
 	"scene":0,
 	"scenes":[
 		{
-			"name":"Scene",
+			"name":"_clouds",
 			"nodes":[
 				4
 			]
 		}
 	],
 	"nodes":[
+		{
+			"name":"Bone.001",
+			"translation":[
+				256.0000305175781,
+				1.0000019073486328,
+				-256
+			]
+		},
 		{
 			"mesh":0,
 			"name":"clouds",
@@ -35,23 +43,9 @@
 		},
 		{
 			"children":[
-				0
-			],
-			"name":"Bone.002",
-			"translation":[
-				256.0000305175781,
-				1.0000019073486328,
-				-256
-			]
-		},
-		{
-			"children":[
 				1
 			],
-			"name":"Bone"
-		},
-		{
-			"name":"Bone.001",
+			"name":"Clouds",
 			"translation":[
 				256.0000305175781,
 				1.0000019073486328,
@@ -60,10 +54,16 @@
 		},
 		{
 			"children":[
-				2,
+				2
+			],
+			"name":"Root"
+		},
+		{
+			"children":[
+				0,
 				3
 			],
-			"name":"Armature"
+			"name":"Armature.Clouds"
 		}
 	],
 	"animations":[
@@ -72,158 +72,131 @@
 				{
 					"sampler":0,
 					"target":{
-						"node":2,
+						"node":0,
 						"path":"translation"
 					}
 				},
 				{
 					"sampler":1,
 					"target":{
-						"node":2,
+						"node":0,
 						"path":"rotation"
 					}
 				},
 				{
 					"sampler":2,
 					"target":{
-						"node":2,
+						"node":0,
 						"path":"scale"
 					}
 				},
 				{
 					"sampler":3,
 					"target":{
-						"node":1,
+						"node":3,
 						"path":"translation"
 					}
 				},
 				{
 					"sampler":4,
 					"target":{
-						"node":1,
+						"node":3,
 						"path":"rotation"
 					}
 				},
 				{
 					"sampler":5,
 					"target":{
-						"node":1,
+						"node":3,
 						"path":"scale"
 					}
 				},
 				{
 					"sampler":6,
 					"target":{
-						"node":3,
+						"node":2,
 						"path":"translation"
 					}
 				},
 				{
 					"sampler":7,
 					"target":{
-						"node":3,
+						"node":2,
 						"path":"rotation"
 					}
 				},
 				{
 					"sampler":8,
 					"target":{
-						"node":3,
+						"node":2,
 						"path":"scale"
 					}
 				}
 			],
-			"name":"ArmatureAction",
+			"name":"Rotate",
 			"samplers":[
 				{
-					"input":4,
-					"interpolation":"STEP",
-					"output":5
-				},
-				{
-					"input":4,
+					"input":5,
 					"interpolation":"STEP",
 					"output":6
 				},
 				{
-					"input":4,
+					"input":5,
 					"interpolation":"STEP",
 					"output":7
 				},
 				{
-					"input":4,
+					"input":5,
 					"interpolation":"STEP",
 					"output":8
 				},
 				{
-					"input":9,
-					"interpolation":"LINEAR",
-					"output":10
+					"input":5,
+					"interpolation":"STEP",
+					"output":9
 				},
 				{
-					"input":4,
+					"input":5,
 					"interpolation":"STEP",
 					"output":7
 				},
 				{
-					"input":4,
+					"input":5,
 					"interpolation":"STEP",
 					"output":8
 				},
 				{
-					"input":4,
+					"input":5,
 					"interpolation":"STEP",
 					"output":6
 				},
 				{
-					"input":4,
-					"interpolation":"STEP",
-					"output":7
-				}
-			]
-		},
-		{
-			"channels":[
-				{
-					"sampler":0,
-					"target":{
-						"node":0,
-						"path":"translation"
-					}
-				},
-				{
-					"sampler":1,
-					"target":{
-						"node":0,
-						"path":"rotation"
-					}
-				},
-				{
-					"sampler":2,
-					"target":{
-						"node":0,
-						"path":"scale"
-					}
-				}
-			],
-			"name":"clouds",
-			"samplers":[
-				{
-					"input":9,
+					"input":10,
 					"interpolation":"LINEAR",
 					"output":11
 				},
 				{
-					"input":4,
+					"input":5,
 					"interpolation":"STEP",
-					"output":12
-				},
-				{
-					"input":4,
-					"interpolation":"STEP",
-					"output":13
+					"output":8
 				}
 			]
+		}
+	],
+	"materials":[
+		{
+			"doubleSided":true,
+			"name":"clouds",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.800000011920929,
+					0.800000011920929,
+					0.800000011920929,
+					1
+				],
+				"metallicFactor":0,
+				"roughnessFactor":0.5
+			}
 		}
 	],
 	"meshes":[
@@ -234,9 +207,11 @@
 					"attributes":{
 						"POSITION":0,
 						"NORMAL":1,
-						"TEXCOORD_0":2
+						"TEXCOORD_0":2,
+						"TANGENT":3
 					},
-					"indices":3
+					"indices":4,
+					"material":0
 				}
 			]
 		}
@@ -245,7 +220,7 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":12972,
+			"count":14479,
 			"max":[
 				16.818723678588867,
 				14.10257625579834,
@@ -261,50 +236,50 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":12972,
+			"count":14479,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":12972,
+			"count":14479,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
-			"componentType":5123,
-			"count":36864,
-			"type":"SCALAR"
+			"componentType":5126,
+			"count":14479,
+			"type":"VEC4"
 		},
 		{
 			"bufferView":4,
-			"componentType":5126,
-			"count":2,
-			"max":[
-				40
-			],
-			"min":[
-				0.016666666666666666
-			],
+			"componentType":5123,
+			"count":32907,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":5,
 			"componentType":5126,
 			"count":2,
-			"type":"VEC3"
+			"max":[
+				39.983333333333334
+			],
+			"min":[
+				0
+			],
+			"type":"SCALAR"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
 			"count":2,
-			"type":"VEC4"
+			"type":"VEC3"
 		},
 		{
 			"bufferView":7,
 			"componentType":5126,
 			"count":2,
-			"type":"VEC3"
+			"type":"VEC4"
 		},
 		{
 			"bufferView":8,
@@ -315,119 +290,98 @@
 		{
 			"bufferView":9,
 			"componentType":5126,
-			"count":2400,
-			"max":[
-				40
-			],
-			"min":[
-				0.016666666666666666
-			],
-			"type":"SCALAR"
+			"count":2,
+			"type":"VEC3"
 		},
 		{
 			"bufferView":10,
 			"componentType":5126,
 			"count":2400,
-			"type":"VEC4"
+			"max":[
+				39.983333333333334
+			],
+			"min":[
+				0
+			],
+			"type":"SCALAR"
 		},
 		{
 			"bufferView":11,
 			"componentType":5126,
 			"count":2400,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":12,
-			"componentType":5126,
-			"count":2,
 			"type":"VEC4"
-		},
-		{
-			"bufferView":13,
-			"componentType":5126,
-			"count":2,
-			"type":"VEC3"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":155664,
+			"byteLength":173748,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":155664,
-			"byteOffset":155664,
+			"byteLength":173748,
+			"byteOffset":173748,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":103776,
-			"byteOffset":311328,
+			"byteLength":115832,
+			"byteOffset":347496,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":73728,
-			"byteOffset":415104,
+			"byteLength":231664,
+			"byteOffset":463328,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":65814,
+			"byteOffset":694992,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":8,
-			"byteOffset":488832
+			"byteOffset":760808
 		},
 		{
 			"buffer":0,
 			"byteLength":24,
-			"byteOffset":488840
+			"byteOffset":760816
 		},
 		{
 			"buffer":0,
 			"byteLength":32,
-			"byteOffset":488864
+			"byteOffset":760840
 		},
 		{
 			"buffer":0,
 			"byteLength":24,
-			"byteOffset":488896
+			"byteOffset":760872
 		},
 		{
 			"buffer":0,
 			"byteLength":24,
-			"byteOffset":488920
+			"byteOffset":760896
 		},
 		{
 			"buffer":0,
 			"byteLength":9600,
-			"byteOffset":488944
+			"byteOffset":760920
 		},
 		{
 			"buffer":0,
 			"byteLength":38400,
-			"byteOffset":498544
-		},
-		{
-			"buffer":0,
-			"byteLength":28800,
-			"byteOffset":536944
-		},
-		{
-			"buffer":0,
-			"byteLength":32,
-			"byteOffset":565744
-		},
-		{
-			"buffer":0,
-			"byteLength":24,
-			"byteOffset":565776
+			"byteOffset":770520
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":565800,
+			"byteLength":808920,
 			"uri":"clouds.bin"
 		}
 	]

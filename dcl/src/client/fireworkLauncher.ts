@@ -3,9 +3,9 @@ import { Color4, Quaternion, Vector3 } from "@dcl/sdk/math"
 
 import { timers } from "src/shared/utils/timers"
 
-import { ParticleSpawner } from "./particleSpawner"
-import { sfx, SoundManager } from "./soundManager"
-import { ClientMessaging } from "./clientMessaging"
+import { ParticleSpawner } from "src/client/particleSpawner"
+import { sfx, SoundManager } from "src/client/soundManager"
+import { ClientMessaging } from "src/client/clientMessaging"
 import { ClientEvents, eventBus } from "src/shared/utils/eventBus"
 import { IS_DEV } from "src/shared/settings"
 
