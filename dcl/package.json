@@ -6,6 +6,7 @@
     "start": "sdk-commands start",
     "startClient": "sdk-commands start --explorer-alpha",
     "startHammurabi": "npx --yes @dcl/hammurabi-server@next --realm=http://127.0.0.1:8000",
+	"startBevy": "npx --yes @dcl-regenesislabs/bevy-headless-server@latest --realm=http://127.0.0.1:8000",
     "build:ci": "sdk-commands build",
     "deploy:prod": "sdk-commands deploy -t linker-server.decentraland.org --skip-validations true",
     "deploy:testing": "sdk-commands deploy -t linker-server.decentraland.today --skip-validations true",
