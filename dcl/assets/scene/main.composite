@@ -947,16 +947,16 @@
               "y": 63.040000915527344,
               "z": 250.49000549316406
             },
+            "scale": {
+              "x": 2.200000047683716,
+              "y": 2.200000047683716,
+              "z": 2.200000047683716
+            },
             "rotation": {
               "x": 0,
               "y": 0.21976107358932495,
               "z": 0,
               "w": 0.9755537509918213
-            },
-            "scale": {
-              "x": 2.200000047683716,
-              "y": 2.200000047683716,
-              "z": 2.200000047683716
             },
             "parent": 0
           }
@@ -1000,7 +1000,7 @@
                 "clip": "Rotate",
                 "playing": true,
                 "weight": 1,
-                "speed": 0.14000000059604645,
+                "speed": 0.20000000298023224,
                 "loop": true,
                 "shouldReset": false
               }
@@ -2168,7 +2168,7 @@
       }
     },
     {
-      "name": "inspector::SceneMetadata-v5",
+      "name": "inspector::SceneMetadata-v6",
       "jsonSchema": {
         "type": "object",
         "properties": {
@@ -2502,6 +2502,26 @@
               "type": "boolean",
               "serializationType": "boolean"
             }
+          },
+          "multiplayerServer": {
+            "type": "boolean",
+            "serializationType": "optional",
+            "optionalJsonSchema": {
+              "type": "boolean",
+              "serializationType": "boolean"
+            }
+          },
+          "logsPermissions": {
+            "type": "array",
+            "serializationType": "optional",
+            "optionalJsonSchema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "serializationType": "utf8-string"
+              },
+              "serializationType": "array"
+            }
           }
         },
         "serializationType": "map"
@@ -2511,7 +2531,7 @@
           "json": {
             "name": "Sky Chaser",
             "description": "Collect escaping balloons, earn points, and climb the leaderboard! Zoom around the skies with a jetpack! Bounce on things! Pigeons!",
-            "thumbnail": "assets/scene/Images/scene-thumbnail.png",
+            "thumbnail": "assets/images/capsule.1920x1080.png",
             "ageRating": "T",
             "categories": [],
             "author": "stom",
@@ -6662,7 +6682,11 @@
             },
             "creator": "0xCEC7e38e088A87D77F2B60Fcae6840D00E018155",
             "disableNearbyVoiceChat": false,
-            "hideLandscapeTerrain": true
+            "hideLandscapeTerrain": true,
+            "multiplayerServer": true,
+            "logsPermissions": [
+              "0xCEC7e38e088A87D77F2B60Fcae6840D00E018155"
+            ]
           }
         }
       }
