@@ -8,3 +8,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .env
+
+# Creator Hub — holds a local connection token, do not commit
+.mcp.json
