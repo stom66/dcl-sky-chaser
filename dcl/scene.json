@@ -4,7 +4,7 @@
   "display": {
     "title": "Sky Chaser",
     "description": "Collect escaping balloons, earn points, and climb the leaderboard! Zoom around the skies with a jetpack! Bounce on things! Pigeons!",
-    "navmapThumbnail": "assets/scene/Images/scene-thumbnail.png",
+    "navmapThumbnail": "assets/images/capsule.1920x1080.png",
     "favicon": "favicon_asset"
   },
   "owner": "",
